@@ -130,3 +130,18 @@ document.getElementById('urlInput').addEventListener('keypress', function(e) {
 window.addEventListener('beforeunload', function(e) {
     // No cleanup code
 });
+
+async function loadUrlStats(code) {
+    try {
+        const response = await fetch(`/api/stats/${encodeURIComponent(code)}`);
+        if (!response.ok) {
+            throw new Error('Failed to load URL stats');
+        }
+
+        const stats = await response.json();
+        alert(`Total clicks: ${stats.totalClicks}`);
+    } catch (error) {
+        showError('Failed to load URL stats');
+    }
+}
+}
