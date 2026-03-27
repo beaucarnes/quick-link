@@ -130,3 +130,9 @@ document.getElementById('urlInput').addEventListener('keypress', function(e) {
 window.addEventListener('beforeunload', function(e) {
     // No cleanup code
 });
+
+async function loadUrlStats(code) {
+    const response = await fetch(`/api/stats/${code}`);
+    const stats = await response.json();
+    alert(`Total clicks: ${stats.totalClicks}`);
+}
