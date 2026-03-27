@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>QuickLink - URL Shortener</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>QuickLink</h1>
+            <p>Shorten your URLs instantly</p>
+        </header>
+
+        <main>
+            <div class="shortener-form">
+                <input type="url" id="urlInput" placeholder="Enter your long URL here...">
+                <button id="shortenBtn" onclick="shortenUrl()">Shorten</button>
+            </div>
+
+            <div id="result" class="result hidden">
+                <div class="result-item">
+                    <label>Original URL:</label>
+                    <span id="originalUrl"></span>
+                </div>
+                <div class="result-item">
+                    <label>Short URL:</label>
+                    <span id="shortUrl"></span>
+                    <button onclick="copyToClipboard()" id="copyBtn">Copy</button>
+                </div>
+            </div>
+
+            <div id="error" class="error hidden"></div>
+
+            <div class="recent-urls">
+                <h3>Recent URLs</h3>
+                <div id="urlList"></div>
+                <button onclick="loadRecentUrls()" id="loadBtn">Load Recent URLs</button>
+            </div>
+        </main>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
